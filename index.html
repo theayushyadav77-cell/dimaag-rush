@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dimaag Rush ⚡ | 30-Sec Speed & Mind Challenge</title>
+
+  <!-- WhatsApp & Social Media Link Preview (Open Graph) -->
+  <meta name="description" content="30 second mein apna dimaag aur reflex speed test karo! 3 easy rounds khel kar doston ko challenge bhejo." />
+  <meta property="og:title" content="⚡ Dimaag Rush — 30 Second Mein Record Tod Ke Dikhao!" />
+  <meta property="og:description" content="Speed Test + Rang Ka Dhokha + 1 se 12 Challenge! Apna Real Rank dekho aur doston ko harao." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060913" />
+
+  <style>
+    :root {
+      --bg-top: #0f172a;
+      --bg-bot: #050811;
+      --surface: rgba(17, 25, 45, 0.86);
+      --surface-hi: rgba(27, 39, 68, 0.92);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-glow: rgba(0, 245, 212, 0.34);
+      --accent: #00f5d4;
+      --accent-dark: #03191d;
+      --pink: #ff2e63;
+      --gold: #ffd166;
+      --green: #00e676;
+      --red: #ff3b5c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 18px;
+    }
+
+    body.theme-gold {
+      --bg-top: #261a07;
+      --bg-bot: #0e0a04;
+      --surface: rgba(34, 24, 9, 0.88);
+      --surface-hi: rgba(49, 35, 13, 0.94);
+      --line-glow: rgba(255, 209, 102, 0.4);
+      --accent: #ffd166;
+      --accent-dark: #1a1203;
+    }
+    body.theme-crimson {
+      --bg-top: #2b0918;
+      --bg-bot: #10040a;
+      --surface: rgba(38, 11, 23, 0.88);
+      --surface-hi: rgba(56, 16, 34, 0.94);
+      --line-glow: rgba(255, 46, 99, 0.42);
+      --accent: #ff477e;
+      --accent-dark: #ffffff;
+    }
+    body.theme-matrix {
+      --bg-top: #072613;
+      --bg-bot: #030e07;
+      --surface: rgba(8, 30, 17, 0.88);
+      --surface-hi: rgba(13, 46, 26, 0.94);
+      --line-glow: rgba(0, 230, 118, 0.4);
+      --accent: #00e676;
+      --accent-dark: #031a0d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% -10%, var(--bg-top) 0%, var(--bg-bot) 70%);
+      color: var(--text);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* 1 & 2. Clean Non-Intrusive Top & Bottom Banner Slots (320x50) */
+    .ad-slot {
+      width: 100%;
+      max-width: 440px;
+      height: 50px;
+      flex-shrink: 0;
+      background: rgba(4, 7, 15, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      letter-spacing: 0.7px;
+      color: rgba(148, 163, 184, 0.42);
+      overflow: hidden;
+      z-index: 30;
+    }
+    .ad-slot.bottom {
+      border-bottom: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Main Shell */
+    #app {
+      width: 100%;
+      max-width: 440px;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px;
+      scrollbar-width: none;
+    }
+    #app::-webkit-scrollbar { display: none; }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      animation: screenIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active { display: flex; }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pill-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(8px);
+    }
+    .pill.streak { color: #ff9f43; border-color: rgba(255, 159, 67, 0.3); }
+    .pill.coins  { color: var(--gold); border-color: rgba(255, 209, 102, 0.3); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.9); }
+
+    /* ==================== HOME SCREEN (ULTRA-CLEAN) ==================== */
+    .home-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 4px 0 8px;
+    }
+
+    /* Incoming Friend Duel Card */
+    #duel-card {
+      display: none;
+      background: linear-gradient(135deg, rgba(255, 46, 99, 0.22), rgba(255, 159, 67, 0.15));
+      border: 1.5px solid rgba(255, 46, 99, 0.65);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(255, 46, 99, 0.18);
+    }
+    .duel-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .duel-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Hero Brand Emblem */
+    .hero {
+      text-align: center;
+    }
+    .emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(0, 245, 212, 0.2), rgba(255, 46, 99, 0.15));
+      border: 1.5px solid var(--line-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 245, 212, 0.18);
+      animation: floatEmblem 3s ease-in-out infinite;
+    }
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(95deg, #ffffff 10%, var(--accent) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Compact 3-Round Preview Pills */
+    .round-preview {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rp-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 15px 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-play {
+      background: linear-gradient(135deg, var(--accent), #00c4a7);
+      color: var(--accent-dark);
+      font-size: 17px;
+      padding: 17px;
+      box-shadow: 0 10px 28px rgba(0, 245, 212, 0.28);
+      letter-spacing: 0.3px;
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      color: #161003;
+      font-size: 13.5px;
+      padding: 13px 10px;
+    }
+    .btn-soft {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      padding: 12px 10px;
+    }
+
+    .sub-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .home-best {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .home-best b { color: var(--gold); }
+
+    /* ==================== GAMEPLAY SCREEN ==================== */
+    .step-track {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .step-seg {
+      flex: 1;
+      height: 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.25s;
+    }
+    .step-seg.done { background: var(--green); }
+    .step-seg.now  { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+    .game-hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hud-pill {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .hud-pill .hk { font-size: 9.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+    .hud-pill .hv { font-size: 17px; font-weight: 900; margin-top: 1px; }
+    .hud-pill.time .hv  { color: var(--gold); }
+    .hud-pill.score .hv { color: var(--accent); }
+
+    /* Smooth 60fps Timer Bar */
+    .time-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    #time-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 6px;
+      transform-origin: left;
+    }
+
+    /* Live Target Chaser (When beating a friend) */
+    #chase-bar {
+      display: none;
+      margin-bottom: 10px;
+      background: rgba(255, 46, 99, 0.14);
+      border: 1px solid rgba(255, 46, 99, 0.35);
+      border-radius: 11px;
+      padding: 6px 10px;
+    }
+    .chase-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .chase-track {
+      height: 5px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    #chase-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--green));
+      transition: width 0.2s ease;
+    }
+
+    /* Main Interactive Arena */
+    #arena {
+      flex: 1;
+      min-height: 320px;
+      background: var(--surface);
+      border: 1.5px solid var(--line-glow);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .float-pop {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 99px;
+      pointer-events: none;
+      animation: popUp 0.65s ease forwards;
+      z-index: 20;
+    }
+    .float-pop.good { background: rgba(0, 230, 118, 0.18); color: var(--green); border: 1px solid var(--green); }
+    .float-pop.bad  { background: rgba(255, 59, 92, 0.22); color: #ff8095; border: 1px solid var(--red); }
+
+    @keyframes popUp {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.85); }
+      25%  { opacity: 1; transform: translateY(0) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.95); }
+    }
+
+    /* Round 1: Reflex Pad */
+    .reflex-pad {
+      width: 100%;
+      flex: 1;
+      min-height: 280px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      padding: 18px;
+      position: relative;
+      transition: background 0.06s ease;
+    }
+    .reflex-pad.ready { background: linear-gradient(145deg, #162344, #0d162c); border: 1.5px dashed var(--line-glow); }
+    .reflex-pad.wait  { background: linear-gradient(145deg, #a6112b, #d91b4c); }
+    .reflex-pad.go    { background: linear-gradient(145deg, #00b894, #00e676); color: #031f13; }
+    .reflex-pad.foul  { background: linear-gradient(145deg, #d97706, #f59e0b); color: #171103; }
+
+    .trial-dots {
+      position: absolute;
+      top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .t-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .t-dot.done { background: #ffffff; }
+    .t-dot.now  { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+    .rf-big { font-size: 32px; font-weight: 900; letter-spacing: 0.4px; }
+    .rf-sub { font-size: 13.5px; font-weight: 700; margin-top: 8px; opacity: 0.92; max-width: 260px; line-height: 1.4; }
+    .rf-tap-pill {
+      margin-top: 18px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 900;
+      animation: pulseSoft 1.2s infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Round 2: Interactive 1-Tap Learn + Color Trap */
+    .rule-banner {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.13);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 6px 14px;
+      border-radius: 99px;
+      text-align: center;
+    }
+    .stroop-word {
+      font-size: 50px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 18px 0 22px;
+      text-shadow: 0 5px 20px rgba(0, 0, 0, 0.65);
+      transition: transform 0.1s;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .color-btn {
+      position: relative;
+      padding: 16px 10px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      transition: transform 0.08s, opacity 0.2s;
+    }
+    .color-btn small { font-size: 10px; font-weight: 800; opacity: 0.85; margin-top: 2px; }
+    .color-btn:active { transform: scale(0.93); }
+    .color-btn.dimmed { opacity: 0.22; pointer-events: none; }
+    .color-btn.coach-glow {
+      box-shadow: 0 0 0 4px #ffffff, 0 0 24px rgba(255, 255, 255, 0.75);
+      animation: pulseSoft 0.85s infinite;
+    }
+    .coach-note {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Round 3: 1 to 12 Speed Grid */
+    .num-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .num-badge {
+      background: var(--gold);
+      color: #140f03;
+      font-size: 20px;
+      font-weight: 900;
+      min-width: 42px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(255, 209, 102, 0.35);
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 290px;
+    }
+    .num-cell {
+      height: 60px;
+      border-radius: 14px;
+      background: var(--surface-hi);
+      border: 1.5px solid var(--line);
+      color: #fff;
+      font-size: 23px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, background 0.12s;
+    }
+    .num-cell:active { transform: scale(0.91); }
+    .num-cell.hint-first {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.55);
+      background: rgba(255, 209, 102, 0.18);
+      color: var(--gold);
+      animation: pulseSoft 0.85s infinite;
+    }
+    .num-cell.done {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: rgba(0, 230, 118, 0.45);
+      color: var(--green);
+      opacity: 0.32;
+      pointer-events: none;
+    }
+    .num-cell.wrong {
+      background: rgba(255, 59, 92, 0.45);
+      border-color: var(--red);
+    }
+
+    .math-q {
+      font-size: 42px;
+      font-weight: 900;
+      margin: 16px 0 22px;
+      color: #fff;
+    }
+
+    .inter-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 8px;
+    }
+    .inter-box h2 { font-size: 22px; font-weight: 900; color: #fff; }
+    .inter-box p { font-size: 13.5px; color: var(--muted); line-height: 1.45; max-width: 290px; }
+
+    /* ==================== RESULT SCREEN (NEAT & HIGH CONVERSION) ==================== */
+    .result-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-card {
+      background: linear-gradient(155deg, rgba(24, 36, 66, 0.96), rgba(9, 14, 27, 0.98));
+      border: 1.5px solid var(--line-glow);
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+    .rank-tier {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    #res-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    #res-score {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+      background: linear-gradient(90deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    #res-note {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin: 6px 0 10px;
+      line-height: 1.4;
+    }
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .metric-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 7px 4px;
+    }
+    .metric-box .mv { font-size: 14px; font-weight: 900; color: var(--gold); }
+    .metric-box .mk { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+
+    /* Sleek Challenge Share Card */
+    .share-card {
+      background: var(--surface);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .name-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 11px;
+    }
+    .name-field span { font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .name-field input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .wa-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn-copy-sq {
+      width: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-copy-sq:active { transform: scale(0.94); }
+
+    .preview-toggle {
+      background: none;
+      border: none;
+      color: #25D366;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 0;
+    }
+    .preview-box {
+      display: none;
+      background: rgba(37, 211, 102, 0.08);
+      border-left: 3px solid #25D366;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.42;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .preview-box.open { display: block; }
+
+    .res-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 3. Clean Post-Game Native / Video Ad Container */
+    .post-ad {
+      width: 100%;
+      min-height: 74px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px dashed rgba(255, 209, 102, 0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.55);
+      text-align: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    /* Bottom Sheet Modal (Themes & Profile) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #10182b;
+      border-top: 1.5px solid var(--line-glow);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
+      animation: sheetUp 0.22s ease;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sheet-head h3 { font-size: 16px; color: var(--gold); }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .theme-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 11px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theme-card.active {
+      border-color: var(--accent);
+      background: rgba(0, 245, 212, 0.14);
+    }
+    .theme-card strong { display: block; font-size: 13.5px; }
+    .theme-card span { font-size: 11px; color: var(--gold); font-weight: 800; }
+    #shop-toast {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 16px;
+    }
+
+    .shake { animation: shakeAnim 0.28s; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- 1. TOP STICKY BANNER AD SLOT (320x50)                     -->
+  <!-- ========================================================= -->
+  <div class="ad-slot">
+    <!-- YAHAN APNA ADSTERRA 320x50 TOP BANNER SCRIPT PASTE KAREIN -->
+    TOP BANNER AD SLOT (320x50)
+  </div>
+
+  <div id="app">
+
+    <!-- ==================== SCREEN 1: CLEAN HOME ==================== -->
+    <div id="screen-home" class="screen active">
+      <div class="topbar">
+        <div class="pill-row">
+          <div class="pill streak" id="home-streak">🔥 Day 1</div>
+          <div class="pill coins" id="home-coins">🪙 0</div>
+        </div>
+        <div class="pill-row">
+          <button class="icon-btn" id="btn-shop" title="Themes & Stats">🎨</button>
+          <button class="icon-btn" id="btn-sound" title="Sound">🔊</button>
+        </div>
+      </div>
+
+      <div class="home-body">
+        <!-- Visible ONLY when opened from a friend's WhatsApp link -->
+        <div id="duel-card">
+          <div class="duel-tag">⚔️ DOST KA CHALLENGE AAYA HAI!</div>
+          <div class="duel-text" id="duel-text"></div>
+        </div>
+
+        <div class="hero">
+          <div class="emblem">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h1>DIMAAG RUSH</h1>
+          <p>Sirf 30 second mein apni asli speed aur focus check karo</p>
+        </div>
+
+        <div class="round-preview">
+          <div class="rp-chip">🟢 Speed Test</div>
+          <div class="rp-chip">🎨 Rang Jaal</div>
+          <div class="rp-chip">🔢 1 Se 12</div>
+        </div>
+
+        <!-- Primary Action -->
+        <button class="btn btn-play" id="btn-start-main">▶ KHELNA SHURU KARO</button>
+
+        <!-- Secondary Modes (Subtle & Neat) -->
+        <div class="sub-modes">
+          <button class="btn btn-soft" id="btn-start-endless">🔥 Endless Mode</button>
+          <button class="btn btn-soft" id="btn-start-pvp">👥 2 Dost (1 Phone)</button>
+        </div>
+
+        <div class="home-best" id="home-best">
+          Best Score: <b id="hb-score">0</b> &nbsp;•&nbsp; Fastest Reflex: <b id="hb-reflex">--</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: INTERACTIVE GAMEPLAY ==================== -->
+    <div id="screen-game" class="screen">
+      <div class="step-track" id="step-track">
+        <div class="step-seg now" id="seg-1"></div>
+        <div class="step-seg" id="seg-2"></div>
+        <div class="step-seg" id="seg-3"></div>
+      </div>
+
+      <div class="game-hud">
+        <div class="hud-pill">
+          <div class="hk">Round</div>
+          <div class="hv" id="hud-round">1 / 3</div>
+        </div>
+        <div class="hud-pill time">
+          <div class="hk">Time</div>
+          <div class="hv" id="hud-time">Ready</div>
+        </div>
+        <div class="hud-pill score">
+          <div class="hk">Score</div>
+          <div class="hv" id="hud-score">0</div>
+        </div>
+        <button class="icon-btn" id="btn-quit" title="Home">✕</button>
+      </div>
+
+      <div class="time-bar-wrap">
+        <div id="time-bar-fill"></div>
+      </div>
+
+      <div id="chase-bar">
+        <div class="chase-top">
+          <span id="chase-label">🎯 Target</span>
+          <span id="chase-val">0 / 700</span>
+        </div>
+        <div class="chase-track"><div id="chase-fill"></div></div>
+      </div>
+
+      <div id="arena">
+        <div id="arena-body" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;"></div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: NEAT RESULT & CHALLENGE ==================== -->
+    <div id="screen-result" class="screen">
+      <div class="result-wrap">
+        <div class="rank-card">
+          <div class="rank-tier" id="res-tier">30-SEC RESULT</div>
+          <div id="res-title">⚡ 5G DIMAAG</div>
+          <div id="res-score">0</div>
+          <div id="res-note">Badhiya khele! Ab apne doston ko challenge bhejo.</div>
+
+          <div class="metric-row">
+            <div class="metric-box">
+              <div class="mv" id="res-reflex">-- ms</div>
+              <div class="mk">Reflex</div>
+            </div>
+            <div class="metric-box">
+              <div class="mv" id="res-acc">0%</div>
+              <div class="mk">Accuracy</div>
+            </div>
+            <div class="metric-box">
+              <div class="mv" id="res-coins">+0 🪙</div>
+              <div class="mk">Coins</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quality Auto-Link WhatsApp Challenge Card -->
+        <div class="share-card">
+          <div class="name-field">
+            <span>👤 Naam:</span>
+            <input type="text" id="res-name" maxlength="16" placeholder="Apna naam likho (optional)" />
+          </div>
+
+          <div class="wa-row">
+            <button class="btn btn-wa" id="btn-wa-share">📲 WhatsApp Par Challenge Bhejo 🔥</button>
+            <button class="btn-copy-sq" id="btn-copy" title="Copy Message">📋</button>
+          </div>
+
+          <button class="preview-toggle" id="btn-toggle-preview">
+            <span>👁️ Kya message jayega? (Preview dekho)</span>
+            <span id="prev-arrow">▼</span>
+          </button>
+          <div class="preview-box" id="share-preview"></div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn btn-play" style="padding:13px; font-size:14px;" id="btn-again">🔄 Phir Khelo</button>
+          <button class="btn btn-gold" id="btn-reward">🎬 2x Coins (Ad)</button>
+        </div>
+
+        <button class="btn btn-soft" id="btn-home">🏠 Home Screen</button>
+
+        <!-- ========================================================= -->
+        <!-- 3. POST-GAME NATIVE / VIDEO AD SLOT                       -->
+        <!-- ========================================================= -->
+        <div class="post-ad" id="post-game-ad">
+          <!-- YAHAN APNA ADSTERRA NATIVE BANNER YA VIDEO AD SCRIPT PASTE KAREIN -->
+          POST-GAME NATIVE / VIDEO AD BOX
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. BOTTOM STICKY BANNER AD SLOT (320x50)                  -->
+  <!-- ========================================================= -->
+  <div class="ad-slot bottom">
+    <!-- YAHAN APNA ADSTERRA 320x50 BOTTOM BANNER SCRIPT PASTE KAREIN -->
+    BOTTOM BANNER AD SLOT (320x50)
+  </div>
+
+  <!-- ==================== THEMES & STATS BOTTOM SHEET ==================== -->
+  <div class="modal-bg" id="shop-modal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🎨 Pro Themes & Tumhara Record</h3>
+        <button class="icon-btn" id="btn-close-shop">✕</button>
+      </div>
+      <div class="metric-row">
+        <div class="metric-box">
+          <div class="mv" id="m-best">0</div>
+          <div class="mk">Best Score</div>
+        </div>
+        <div class="metric-box">
+          <div class="mv" id="m-reflex">--</div>
+          <div class="mk">Fastest</div>
+        </div>
+        <div class="metric-box">
+          <div class="mv" id="m-games">0</div>
+          <div class="mk">Matches</div>
+        </div>
+      </div>
+      <div class="theme-grid" id="theme-grid"></div>
+      <div id="shop-toast"></div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    // =========================================================================
+    // SIRF EK SETTING: APNA ADSTERRA DIRECT LINK / SMARTLINK YAHAN PASTE KAREIN
+    // (Website ka link kisi jagah dalne ki zaroorat nahi — live hote hi AUTO lag jayega!)
+    // =========================================================================
+    const REWARDED_AD_URL = "https://www.google.com";
+
+    // =========================================================================
+    // PROFILE & LOCAL STORAGE
+    // =========================================================================
+    const STORE_KEY = "dimaag_rush_pro_v1";
+    const THEMES = [
+      { id: "default", name: "Cyber Cyan", cost: 0,   cls: "" },
+      { id: "gold",    name: "Royal Gold", cost: 120, cls: "theme-gold" },
+      { id: "crimson", name: "Crimson",    cost: 250, cls: "theme-crimson" },
+      { id: "matrix",  name: "Matrix",     cost: 400, cls: "theme-matrix" }
+    ];
+
+    let profile = {
+      name: "",
+      coins: 0,
+      bestScore: 0,
+      bestReflex: 9999,
+      gamesPlayed: 0,
+      streak: 1,
+      lastDate: "",
+      theme: "default",
+      unlocked: ["default"],
+      sound: true
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) profile = Object.assign(profile, JSON.parse(raw));
+      } catch (e) {}
+      const today = new Date().toISOString().slice(0, 10);
+      if (!profile.lastDate) {
+        profile.streak = 1;
+        profile.lastDate = today;
+      } else if (profile.lastDate !== today) {
+        const diff = Math.round((new Date(today) - new Date(profile.lastDate)) / 86400000);
+        profile.streak = diff === 1 ? profile.streak + 1 : 1;
+        profile.lastDate = today;
+      }
+      saveProfile();
+      applyTheme(profile.theme);
+    }
+
+    function saveProfile() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // SOUND & HAPTICS
+    // =========================================================================
+    let audioCtx = null;
+    function initAudio() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playSfx(type) {
+      if (!profile.sound) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "tap") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(940, now + 0.05);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === "good") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.setValueAtTime(840, now + 0.055);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now); osc.stop(now + 0.16);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(85, now + 0.19);
+          gain.gain.setValueAtTime(0.17, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          osc.start(now); osc.stop(now + 0.22);
+          if (navigator.vibrate) navigator.vibrate(60);
+        } else if (type === "go") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === "win") {
+          [523, 659, 784, 1046].forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f, now + idx * 0.075);
+            g.gain.setValueAtTime(0.13, now + idx * 0.075);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.19);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + idx * 0.075); o.stop(now + idx * 0.075 + 0.21);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // CONFETTI
+    // =========================================================================
+    function launchConfetti() {
+      const c = document.getElementById("confetti-canvas");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const palette = ["#00f5d4", "#ffd166", "#ff2e63", "#00e676", "#3b82f6"];
+      const bits = Array.from({ length: 60 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 140,
+        w: 6 + Math.random() * 5,
+        h: 8 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3.2 + Math.random() * 4,
+        r: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10,
+        col: palette[Math.floor(Math.random() * palette.length)]
+      }));
+      let f = 0;
+      function step() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(b => {
+          b.x += b.vx; b.y += b.vy; b.r += b.vr;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate((b.r * Math.PI) / 180);
+          ctx.fillStyle = b.col;
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          ctx.restore();
+        });
+        f++;
+        if (f < 105) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // AUTOMATIC WEBSITE URL DETECTION (NEVER LEAKS content:// OR file://)
+    // =========================================================================
+    function getAutoWebsiteUrl() {
+      try {
+        const proto = window.location.protocol;
+        if (proto === "http:" || proto === "https:") {
+          return window.location.origin + window.location.pathname;
+        }
+      } catch (e) {}
+      return null; // Local phone preview (content:// or file://)
+    }
+
+    let duel = null;
+    function esc(s) {
+      const m = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" };
+      return s.replace(/[&<>"']/g, ch => m[ch]);
+    }
+
+    function parseDuelFromUrl() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const vs = p.get("vs");
+        const sc = parseInt(p.get("score"), 10);
+        if (vs && !isNaN(sc) && sc > 0) {
+          duel = { name: vs.slice(0, 16), score: sc };
+          document.getElementById("duel-card").style.display = "block";
+          document.getElementById("duel-text").innerHTML =
+            `<b>${esc(duel.name)}</b> ne <span style="color:var(--gold);">${duel.score}</span> score banaya hai!<br>30 second mein record tod ke dikhao 👇`;
+          document.getElementById("btn-start-main").textContent = `⚔️ ${duel.name.toUpperCase()} KO HARAO!`;
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // RANK TIERS
+    // =========================================================================
+    function getRank(sc, firstTry) {
+      if (sc >= 920) return { title: "🧠 TOP 1% GRANDMASTER", tag: "GOD-LEVEL SPEED", note: "Khatarnak reflex! Is group mein shayad hi koi tumhe hara paaye 🔥" };
+      if (sc >= 720) return { title: "⚡ 5G DIMAAG", tag: "TOP 5% PLAYER", note: "Zabardast focus! Ab WhatsApp par doston ko challenge bhejo." };
+      if (sc >= 520) return { title: "🔥 TEZ KHILADI", tag: "TOP 15% PLAYER", note: "Solid score! Ek try aur maro, 750+ aaram se ban jayega." };
+      if (sc >= 320) return { title: "🎯 SHARP MIND", tag: "GOOD START", note: firstTry ? "Pehla round samajhne mein gaya — ab dobara khel kar 650+ banao!" : "Badhiya! Thoda aur fast tap karo aur 5G Dimaag bano." };
+      return { title: "🚀 WARM-UP DONE", tag: "PRACTICE CLEAR", note: "Ab sab rules ekdam clear ho gaye! Phir khelo aur doston ko chowka do 💪" };
+    }
+
+    // =========================================================================
+    // SCREEN & THEME MANAGEMENT
+    // =========================================================================
+    const screens = {
+      home: document.getElementById("screen-home"),
+      game: document.getElementById("screen-game"),
+      result: document.getElementById("screen-result")
+    };
+
+    function showScreen(id) {
+      Object.values(screens).forEach(el => el.classList.remove("active"));
+      screens[id].classList.add("active");
+      document.getElementById("app").scrollTop = 0;
+    }
+
+    function applyTheme(id) {
+      document.body.className = "";
+      const found = THEMES.find(t => t.id === id);
+      if (found && found.cls) document.body.classList.add(found.cls);
+      profile.theme = id;
+      saveProfile();
+      refreshUI();
+    }
+
+    function refreshUI() {
+      document.getElementById("home-streak").textContent = `🔥 Day ${profile.streak}`;
+      document.getElementById("home-coins").textContent = `🪙 ${profile.coins}`;
+      document.getElementById("btn-sound").textContent = profile.sound ? "🔊" : "🔇";
+
+      const hb = document.getElementById("home-best");
+      if (profile.bestScore > 0) {
+        hb.style.display = "block";
+        document.getElementById("hb-score").textContent = profile.bestScore;
+        document.getElementById("hb-reflex").textContent = profile.bestReflex < 9000 ? `${profile.bestReflex}ms` : "--";
+      } else {
+        hb.style.display = "none";
+      }
+
+      document.getElementById("m-best").textContent = profile.bestScore;
+      document.getElementById("m-reflex").textContent = profile.bestReflex < 9000 ? `${profile.bestReflex}ms` : "--";
+      document.getElementById("m-games").textContent = profile.gamesPlayed;
+
+      const tg = document.getElementById("theme-grid");
+      tg.innerHTML = "";
+      THEMES.forEach(t => {
+        const owned = profile.unlocked.includes(t.id);
+        const btn = document.createElement("button");
+        btn.className = "theme-card" + (profile.theme === t.id ? " active" : "");
+        btn.innerHTML = `<strong>${t.name}</strong><span>${owned ? (profile.theme === t.id ? "✓ ACTIVE" : "LAGAO") : "🪙 " + t.cost}</span>`;
+        btn.onclick = () => {
+          initAudio();
+          const toast = document.getElementById("shop-toast");
+          if (owned) {
+            playSfx("tap");
+            applyTheme(t.id);
+            toast.textContent = `${t.name} lag gaya! ✨`;
+          } else if (profile.coins >= t.cost) {
+            profile.coins -= t.cost;
+            profile.unlocked.push(t.id);
+            playSfx("win");
+            applyTheme(t.id);
+            toast.textContent = `${t.name} unlock ho gaya! 🎉`;
+          } else {
+            playSfx("bad");
+            toast.textContent = `${t.cost - profile.coins} aur coins chahiye!`;
+          }
+        };
+        tg.appendChild(btn);
+      });
+    }
+
+    document.getElementById("btn-shop").onclick = () => {
+      playSfx("tap");
+      refreshUI();
+      document.getElementById("shop-toast").textContent = "";
+      document.getElementById("shop-modal").classList.add("open");
+    };
+    document.getElementById("btn-close-shop").onclick = () => {
+      document.getElementById("shop-modal").classList.remove("open");
+    };
+    document.getElementById("shop-modal").addEventListener("click", e => {
+      if (e.target.id === "shop-modal") e.target.classList.remove("open");
+    });
+    document.getElementById("btn-sound").onclick = () => {
+      profile.sound = !profile.sound;
+      saveProfile();
+      refreshUI();
+      if (profile.sound) playSfx("tap");
+    };
+
+    // =========================================================================
+    // ENGINE STATE & SMOOTH 60FPS TIMER BAR
+    // =========================================================================
+    let mode = "daily"; // daily, endless, pvp
+    let score = 0;
+    let combo = 0;
+    let hits = 0;
+    let misses = 0;
+    let reflexTimes = [];
+    let timers = [];
+    let rafTimerId = null;
+    let earnedCoins = 0;
+    let rewardDone = false;
+
+    let pvpTurn = 1, pvpS1 = 0, pvpS2 = 0;
+    let endlessLimit = 2850, endlessRevived = false;
+
+    const arena = document.getElementById("arena");
+    const arenaBody = document.getElementById("arena-body");
+    const hudRound = document.getElementById("hud-round");
+    const hudTime = document.getElementById("hud-time");
+    const hudScore = document.getElementById("hud-score");
+    const timeFill = document.getElementById("time-bar-fill");
+
+    function stopAll() {
+      timers.forEach(id => clearTimeout(id));
+      timers = [];
+      if (rafTimerId) { cancelAnimationFrame(rafTimerId); rafTimerId = null; }
+    }
+
+    function setSteps(activeIdx, visible) {
+      const tr = document.getElementById("step-track");
+      tr.style.display = visible ? "flex" : "none";
+      for (let i = 1; i <= 3; i++) {
+        const seg = document.getElementById("seg-" + i);
+        seg.className = "step-seg" + (i < activeIdx ? " done" : (i === activeIdx ? " now" : ""));
+      }
+    }
+
+    function startSmoothCountdown(durationMs, onEnd) {
+      if (rafTimerId) cancelAnimationFrame(rafTimerId);
+      const start = performance.now();
+      function frame(now) {
+        const rem = Math.max(0, durationMs - (now - start));
+        const pct = rem / durationMs;
+        timeFill.style.transform = `scaleX(${pct})`;
+        hudTime.textContent = (rem / 1000).toFixed(1) + "s";
+        if (rem <= 0) {
+          rafTimerId = null;
+          onEnd();
+        } else {
+          rafTimerId = requestAnimationFrame(frame);
+        }
+      }
+      rafTimerId = requestAnimationFrame(frame);
+    }
+
+    function setTimeBarFull(label) {
+      if (rafTimerId) { cancelAnimationFrame(rafTimerId); rafTimerId = null; }
+      timeFill.style.transform = "scaleX(1)";
+      hudTime.textContent = label;
+    }
+
+    function popFloat(text, ok) {
+      const el = document.createElement("div");
+      el.className = "float-pop " + (ok ? "good" : "bad");
+      el.textContent = text;
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), 650);
+    }
+
+    function shakeArena() {
+      arena.classList.remove("shake");
+      void arena.offsetWidth;
+      arena.classList.add("shake");
+    }
+
+    function addScore(pts) {
+      score = Math.max(0, score + pts);
+      hudScore.textContent = score;
+      updateChase();
+    }
+
+    function updateChase() {
+      const box = document.getElementById("chase-bar");
+      if (mode === "daily" && duel) {
+        box.style.display = "block";
+        const pct = Math.min(100, Math.round((score / duel.score) * 100));
+        document.getElementById("chase-label").textContent = `🎯 Beat ${duel.name}`;
+        document.getElementById("chase-val").textContent =
+          score > duel.score ? `JEET GAYE! 🔥 (${score})` : `${score} / ${duel.score}`;
+        document.getElementById("chase-fill").style.width = pct + "%";
+      } else if (mode === "pvp" && pvpTurn === 2) {
+        box.style.display = "block";
+        const pct = Math.min(100, Math.round((score / Math.max(1, pvpS1)) * 100));
+        document.getElementById("chase-label").textContent = `⚔️ Beat Player 1`;
+        document.getElementById("chase-val").textContent = `${score} / ${pvpS1}`;
+        document.getElementById("chase-fill").style.width = pct + "%";
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // MODE 1: 30-SEC CHALLENGE (LEARN-BY-DOING, ZERO CONFUSION!)
+    // =========================================================================
+    function startDaily() {
+      stopAll();
+      initAudio();
+      mode = "daily";
+      score = 0; combo = 0; hits = 0; misses = 0; reflexTimes = [];
+      rewardDone = false;
+      hudScore.textContent = "0";
+      showScreen("game");
+      updateChase();
+      runRound1Reflex();
+    }
+
+    // --- ROUND 1: SPEED TEST (Direct Tap-to-Start Pad, 3 Tries) ---
+    function runRound1Reflex() {
+      stopAll();
+      setSteps(1, true);
+      hudRound.textContent = "1 / 3";
+      setTimeBarFull("3 Tries");
+
+      let trial = 0;
+      const maxTrials = 3;
+      let state = "ready"; // ready, wait, go, pause
+      let goAt = 0;
+
+      arenaBody.innerHTML = `
+        <div class="reflex-pad ready" id="rf-pad">
+          <div class="trial-dots">
+            <div class="t-dot now" id="td-0"></div>
+            <div class="t-dot" id="td-1"></div>
+            <div class="t-dot" id="td-2"></div>
+          </div>
+          <div class="rf-big" id="rf-big">SPEED TEST ⚡</div>
+          <div class="rf-sub" id="rf-sub">Screen <b>LAAL</b> se <b>HARI</b> hote hi turant tap karna hai!</div>
+          <div class="rf-tap-pill" id="rf-pill">Tap Karke Shuru Karo 👆</div>
+        </div>
+      `;
+
+      const pad = document.getElementById("rf-pad");
+      const big = document.getElementById("rf-big");
+      const sub = document.getElementById("rf-sub");
+      const pill = document.getElementById("rf-pill");
+
+      function updateDots() {
+        for (let i = 0; i < 3; i++) {
+          const d = document.getElementById("td-" + i);
+          if (d) d.className = "t-dot" + (i < trial ? " done" : (i === trial ? " now" : ""));
+        }
+      }
+
+      function launchTrial() {
+        if (trial >= maxTrials) {
+          const id = setTimeout(runRound2ColorTrap, 450);
+          timers.push(id);
+          return;
+        }
+        updateDots();
+        hudTime.textContent = `Try ${trial + 1}/3`;
+        pill.style.display = "none";
+        state = "wait";
+        pad.className = "reflex-pad wait";
+        big.textContent = "RUKO... 🛑";
+        sub.textContent = "Abhi tap mat karna • HARA hone do";
+
+        const waitMs = 1100 + Math.random() * 1400;
+        const id = setTimeout(() => {
+          state = "go";
+          goAt = performance.now();
+          pad.className = "reflex-pad go";
+          big.textContent = "TAP NOW! 🟢";
+          sub.textContent = "JALDI DABAO!";
+          playSfx("go");
+        }, waitMs);
+        timers.push(id);
+      }
+
+      pad.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        if (state === "pause") return;
+        if (state === "ready") {
+          playSfx("tap");
+          launchTrial();
+        } else if (state === "wait") {
+          stopAll();
+          state = "pause";
+          misses++;
+          playSfx("bad");
+          shakeArena();
+          pad.className = "reflex-pad foul";
+          big.textContent = "JALDI DAB GAYA! 😅";
+          sub.textContent = "HARA hone par dabana hai (-25)";
+          addScore(-25);
+          popFloat("-25 ❌", false);
+          trial++;
+          timers.push(setTimeout(launchTrial, 850));
+        } else if (state === "go") {
+          state = "pause";
+          const ms = Math.round(performance.now() - goAt);
+          reflexTimes.push(ms);
+          hits++;
+          if (ms < profile.bestReflex) {
+            profile.bestReflex = ms;
+            saveProfile();
+          }
+          const pts = Math.max(45, Math.round(175 - ms * 0.25));
+          addScore(pts);
+          playSfx("good");
+          big.textContent = `${ms} ms ⚡`;
+          sub.textContent = ms < 250 ? `SNIPER SPEED! +${pts}` : `Badhiya! +${pts} pts`;
+          popFloat(`+${pts}`, true);
+          trial++;
+          timers.push(setTimeout(launchTrial, 700));
+        }
+      });
+    }
+
+    // --- ROUND 2: RANG KA DHOKHA (1-TAP INTERACTIVE LEARN -> AUTO START!) ---
+    const COLORS = [
+      { hi: "LAAL",  en: "RED",    hex: "#ff3b5c", dark: false },
+      { hi: "NEELA", en: "BLUE",   hex: "#3b82f6", dark: false },
+      { hi: "HARA",  en: "GREEN",  hex: "#00e676", dark: true  },
+      { hi: "PEELA", en: "YELLOW", hex: "#ffd166", dark: true  }
+    ];
+
+    function runRound2ColorTrap() {
+      startColorEngine(10000, () => runRound3Numbers(), "2 / 3", true, true);
+    }
+
+    function startColorEngine(durationMs, onComplete, roundLabel, showStepDots, withCoachTap) {
+      stopAll();
+      if (showStepDots) setSteps(2, true);
+      hudRound.textContent = roundLabel;
+      setTimeBarFull((durationMs / 1000).toFixed(1) + "s");
+
+      let inkIdx = 1; // Coach demo starts with RED written in BLUE (index 1)!
+      let coaching = withCoachTap;
+      let started = !withCoachTap;
+
+      arenaBody.innerHTML = `
+        <div class="rule-banner" id="c-rule">🎨 SHABD MAT PADHO — SIRF RANG CHUNO!</div>
+        <div class="stroop-word" id="c-word" style="color:${COLORS[1].hex};">RED</div>
+        <div class="coach-note" id="c-coach"></div>
+        <div class="color-grid" id="c-grid"></div>
+      `;
+
+      const wordEl = document.getElementById("c-word");
+      const coachEl = document.getElementById("c-coach");
+      const gridEl = document.getElementById("c-grid");
+      const btnRefs = [];
+
+      function nextQuestion() {
+        const wIdx = Math.floor(Math.random() * 4);
+        let cIdx = Math.floor(Math.random() * 4);
+        if (cIdx === wIdx && Math.random() < 0.85) {
+          cIdx = (wIdx + 1 + Math.floor(Math.random() * 3)) % 4;
+        }
+        inkIdx = cIdx;
+        wordEl.textContent = COLORS[wIdx].en;
+        wordEl.style.color = COLORS[cIdx].hex;
+      }
+
+      COLORS.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "color-btn";
+        btn.style.background = c.hex;
+        if (c.dark) btn.style.color = "#061419";
+        btn.innerHTML = `${c.hi}<small>${c.en}</small>`;
+        btn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          if (coaching) {
+            if (idx !== 1) return;
+            coaching = false;
+            started = true;
+            playSfx("good");
+            popFloat("SAHI! SHURU ⚡", true);
+            coachEl.textContent = "🔥 Shabash! Ab jaldi-jaldi sahi RANG dabao!";
+            btnRefs.forEach(b => b.classList.remove("dimmed", "coach-glow"));
+            nextQuestion();
+            startSmoothCountdown(durationMs, onComplete);
+            return;
+          }
+          if (!started) return;
+          if (idx === inkIdx) {
+            hits++;
+            combo++;
+            const pts = 45 + Math.min(35, combo * 5);
+            addScore(pts);
+            playSfx("good");
+            popFloat(combo >= 3 ? `+${pts} 🔥x${combo}` : `+${pts}`, true);
+          } else {
+            misses++;
+            combo = 0;
+            addScore(-25);
+            playSfx("bad");
+            shakeArena();
+            popFloat("Galat! -25", false);
+          }
+          nextQuestion();
+        });
+        gridEl.appendChild(btn);
+        btnRefs.push(btn);
+      });
+
+      if (withCoachTap) {
+        coachEl.innerHTML = `👇 Yeh <b>NEELA</b> rang mein likha hai — <b>NEELA</b> dabao aur timer shuru hoga!`;
+        btnRefs.forEach((b, i) => {
+          if (i === 1) b.classList.add("coach-glow");
+          else b.classList.add("dimmed");
+        });
+      } else {
+        coachEl.textContent = "Text ka RANG (Ink Color) dabao!";
+        nextQuestion();
+        startSmoothCountdown(durationMs, onComplete);
+      }
+    }
+
+    // --- ROUND 3: 1 SE 12 SPEED GRID (TAP '1' TO START TIMER!) ---
+    function runRound3Numbers() {
+      stopAll();
+      setSteps(3, true);
+      hudRound.textContent = "3 / 3";
+      setTimeBarFull("12.0s");
+
+      let nextNum = 1;
+      let started = false;
+      let startTs = 0;
+      const limitMs = 12000;
+
+      const nums = Array.from({ length: 12 }, (_, i) => i + 1);
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+      }
+
+      arenaBody.innerHTML = `
+        <div class="rule-banner" style="margin-bottom:10px;">🔢 1 SE 12 TAK LINE SE TAP KARO!</div>
+        <div class="num-head">
+          <span id="n-prompt">Shuru karne ke liye dabao:</span>
+          <div class="num-badge" id="n-next">1</div>
+        </div>
+        <div class="num-grid" id="n-grid"></div>
+      `;
+
+      const grid = document.getElementById("n-grid");
+      const nextBadge = document.getElementById("n-next");
+      const promptEl = document.getElementById("n-prompt");
+
+      nums.forEach(n => {
+        const cell = document.createElement("button");
+        cell.className = "num-cell" + (n === 1 ? " hint-first" : "");
+        cell.textContent = n;
+        cell.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          if (n === nextNum) {
+            if (!started) {
+              started = true;
+              startTs = performance.now();
+              cell.classList.remove("hint-first");
+              promptEl.textContent = "Agla Number Dabao:";
+              startSmoothCountdown(limitMs, finishGame);
+            }
+            hits++;
+            combo++;
+            cell.classList.add("done");
+            const pts = 35 + Math.min(25, combo * 3);
+            addScore(pts);
+            playSfx("tap");
+            nextNum++;
+            if (nextNum > 12) {
+              const remSec = Math.max(0, (limitMs - (performance.now() - startTs)) / 1000);
+              const bonus = Math.round(remSec * 28);
+              addScore(bonus);
+              popFloat(`CLEAR +${bonus} 🏆`, true);
+              finishGame();
+            } else {
+              nextBadge.textContent = nextNum;
+            }
+          } else if (started) {
+            misses++;
+            combo = 0;
+            addScore(-15);
+            playSfx("bad");
+            cell.classList.add("wrong");
+            setTimeout(() => cell.classList.remove("wrong"), 200);
+          }
+        });
+        grid.appendChild(cell);
+      });
+    }
+
+    // =========================================================================
+    // MODE 2: ENDLESS SURVIVAL
+    // =========================================================================
+    function startEndless() {
+      stopAll();
+      initAudio();
+      mode = "endless";
+      score = 0; combo = 0; hits = 0; misses = 0; reflexTimes = [];
+      endlessLimit = 2850;
+      endlessRevived = false;
+      rewardDone = false;
+      hudScore.textContent = "0";
+      setSteps(1, false);
+      hudRound.textContent = "∞";
+      setTimeBarFull("Ready");
+      showScreen("game");
+      updateChase();
+
+      arenaBody.innerHTML = `
+        <div class="inter-box">
+          <div class="rule-banner">🔥 ENDLESS SURVIVAL</div>
+          <h2>Ek Galti = Out!</h2>
+          <p>Kabhi <b>Text Ka Rang</b> chunna hoga aur kabhi <b>Chhota Hisaab</b>. Har sahi jawab par speed tez hogi!</p>
+          <button class="btn btn-play" id="btn-go-end">Shuru Karo 🔥</button>
+        </div>
+      `;
+      document.getElementById("btn-go-end").onclick = () => {
+        playSfx("go");
+        nextEndlessQ();
+      };
+    }
+
+    function nextEndlessQ() {
+      stopAll();
+      const limit = Math.max(980, endlessLimit);
+      const t0 = performance.now();
+      let done = false;
+      const isMath = Math.random() < 0.48;
+      let rightIdx = 0;
+
+      if (isMath) {
+        const a = 3 + Math.floor(Math.random() * 12);
+        const b = 2 + Math.floor(Math.random() * 11);
+        const plus = Math.random() > 0.35;
+        const ans = plus ? a + b : Math.abs(a - b);
+        const q = plus ? `${a} + ${b} = ?` : `${Math.max(a, b)} − ${Math.min(a, b)} = ?`;
+        const opts = new Set([ans]);
+        while (opts.size < 4) opts.add(Math.max(0, ans + (Math.floor(Math.random() * 9) - 4)));
+        const arr = Array.from(opts).sort(() => Math.random() - 0.5);
+        rightIdx = arr.indexOf(ans);
+
+        arenaBody.innerHTML = `
+          <div class="rule-banner">⚡ TEZ HISAAB LAGAO!</div>
+          <div class="math-q">${q}</div>
+          <div class="color-grid" id="end-grid"></div>
+        `;
+        const g = document.getElementById("end-grid");
+        arr.forEach((v, i) => {
+          const b = document.createElement("button");
+          b.className = "color-btn";
+          b.style.background = "rgba(0, 245, 212, 0.14)";
+          b.textContent = v;
+          b.addEventListener("pointerdown", e => {
+            e.preventDefault();
+            if (done) return;
+            done = true;
+            handleEndlessAns(i === rightIdx, performance.now() - t0);
+          });
+          g.appendChild(b);
+        });
+      } else {
+        const wIdx = Math.floor(Math.random() * 4);
+        const cIdx = (wIdx + 1 + Math.floor(Math.random() * 3)) % 4;
+        rightIdx = cIdx;
+        arenaBody.innerHTML = `
+          <div class="rule-banner">🎨 TEXT KA RANG CHUNO!</div>
+          <div class="stroop-word" style="color:${COLORS[cIdx].hex}">${COLORS[wIdx].en}</div>
+          <div class="color-grid" id="end-grid"></div>
+        `;
+        const g = document.getElementById("end-grid");
+        COLORS.forEach((c, i) => {
+          const b = document.createElement("button");
+          b.className = "color-btn";
+          b.style.background = c.hex;
+          if (c.dark) b.style.color = "#061419";
+          b.innerHTML = `${c.hi}<small>${c.en}</small>`;
+          b.addEventListener("pointerdown", e => {
+            e.preventDefault();
+            if (done) return;
+            done = true;
+            handleEndlessAns(i === rightIdx, performance.now() - t0);
+          });
+          g.appendChild(b);
+        });
+      }
+
+      startSmoothCountdown(limit, () => {
+        if (!done) {
+          done = true;
+          handleEndlessAns(false, limit);
+        }
+      });
+    }
+
+    function handleEndlessAns(ok, ms) {
+      stopAll();
+      if (ok) {
+        hits++; combo++;
+        reflexTimes.push(Math.round(ms));
+        const pts = 50 + Math.min(60, combo * 5);
+        addScore(pts);
+        playSfx("good");
+        popFloat(`+${pts} 🔥`, true);
+        endlessLimit = Math.max(980, endlessLimit - 68);
+        nextEndlessQ();
+      } else {
+        misses++;
+        playSfx("bad");
+        shakeArena();
+        if (!endlessRevived) {
+          arenaBody.innerHTML = `
+            <div class="inter-box">
+              <div class="rule-banner" style="color:#ff8095; border-color:var(--red);">OUT HO GAYE!</div>
+              <h2>Score: ${score}</h2>
+              <p>Apna high score bachane ke liye 1 chhota Ad dekh kar <b>2nd Chance</b> lo?</p>
+              <button class="btn btn-gold" id="btn-rev">🎬 Ad Dekho = 2nd Chance Lo</button>
+              <button class="btn btn-soft" id="btn-rev-skip">Result Dekho</button>
+            </div>
+          `;
+          document.getElementById("btn-rev").onclick = () => {
+            endlessRevived = true;
+            window.open(REWARDED_AD_URL, "_blank");
+            const b = document.getElementById("btn-rev");
+            b.disabled = true;
+            b.textContent = "2nd Chance Shuru Ho Raha Hai (3s)...";
+            timers.push(setTimeout(() => {
+              endlessLimit = Math.min(2300, endlessLimit + 350);
+              nextEndlessQ();
+            }, 3000));
+          };
+          document.getElementById("btn-rev-skip").onclick = finishGame;
+        } else {
+          finishGame();
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODE 3: 2 DOST (1 PHONE PASS & PLAY)
+    // =========================================================================
+    function startPvp() {
+      stopAll();
+      initAudio();
+      mode = "pvp";
+      pvpTurn = 1; pvpS1 = 0; pvpS2 = 0;
+      setSteps(1, false);
+      showPvpTurn(1);
+    }
+
+    function showPvpTurn(turn) {
+      stopAll();
+      score = 0; combo = 0; hits = 0; misses = 0; reflexTimes = [];
+      hudScore.textContent = "0";
+      hudRound.textContent = `P${turn}`;
+      setTimeBarFull("15.0s");
+      showScreen("game");
+      updateChase();
+
+      arenaBody.innerHTML = `
+        <div class="inter-box">
+          <div class="rule-banner">👥 2 DOST — SAME PHONE</div>
+          <h2>${turn === 1 ? "Player 1 Ready?" : "Phone Player 2 Ko Do!"}</h2>
+          <p>${turn === 1
+            ? "15 second mein <b>Text Ka Rang</b> pehchano — dekhte hain kaun zyada score banata hai!"
+            : `Player 1 ne <b style="color:var(--gold);">${pvpS1}</b> score banaya hai! Player 2, record todo!`}</p>
+          <button class="btn btn-play" id="btn-pvp-start">Player ${turn} Shuru Karo ▶</button>
+        </div>
+      `;
+      document.getElementById("btn-pvp-start").onclick = () => {
+        playSfx("go");
+        startColorEngine(15000, () => {
+          if (turn === 1) {
+            pvpS1 = score; pvpTurn = 2;
+            showPvpTurn(2);
+          } else {
+            pvpS2 = score;
+            finishGame();
+          }
+        }, `P${turn}`, false, false);
+      };
+    }
+
+    // =========================================================================
+    // RESULT & POWER-PACKED AUTO-LINK CHALLENGE MESSAGE
+    // =========================================================================
+    function buildChallengeMessage() {
+      const nameVal = document.getElementById("res-name").value.trim() || profile.name;
+      const finalScore = mode === "pvp" ? Math.max(pvpS1, pvpS2) : score;
+      const rank = getRank(finalScore, false);
+      const avgRef = reflexTimes.length > 0
+        ? Math.round(reflexTimes.reduce((a, b) => a + b, 0) / reflexTimes.length)
+        : null;
+
+      const baseUrl = getAutoWebsiteUrl();
+      let linkLine = "";
+      if (baseUrl) {
+        const qName = nameVal ? `vs=${encodeURIComponent(nameVal)}&` : "vs=Dost&";
+        linkLine = `\n👇 30 Second Try Karo:\n${baseUrl}?${qName}score=${finalScore}`;
+      } else {
+        linkLine = `\n👇 (Website live upload hote hi link apne aap yahan jud jayega)`;
+      }
+
+      const refLine = avgRef ? `\n⚡ Reflex Speed: ${avgRef}ms` : "";
+
+      if (mode === "daily" && duel && finalScore > duel.score) {
+        return `🔥 RECORD TOOT GAYA! Maine abhi ${duel.name} (${duel.score}) ko hara diya! 😎\n\n🏆 Mera Score: ${finalScore} (${rank.title})${refLine}\n\nHimmat hai toh 30 second mein mera naya record tod ke dikhao!${linkLine}`;
+      }
+
+      if (finalScore >= 700) {
+        return `⚡ 30-Second Dimaag & Speed Challenge!\n\n🏆 Mera Score: ${finalScore} (${rank.title})${refLine}\n\n90% log isme 700 cross nahi kar paate — dekhte hain is group mein mujhse tez kaun hai!${linkLine}`;
+      }
+
+      return `🧠 Bhai yeh 30-second ka Dimaag Test sach mein dimaag ghuma deta hai!\n\nMera Score: ${finalScore} (${rank.title})${refLine}\n\nKoi is group mein 700+ bana ke dikhaye toh maanu!${linkLine}`;
+    }
+
+    function updateSharePreview() {
+      document.getElementById("share-preview").textContent = buildChallengeMessage();
+    }
+
+    function animateScoreCount(el, target) {
+      const dur = 650;
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function finishGame() {
+      stopAll();
+      playSfx("win");
+
+      const firstGame = profile.gamesPlayed === 0;
+      profile.gamesPlayed += 1;
+
+      const total = hits + misses;
+      const acc = total > 0 ? Math.round((hits / total) * 100) : 0;
+      const avgRef = reflexTimes.length > 0
+        ? Math.round(reflexTimes.reduce((a, b) => a + b, 0) / reflexTimes.length)
+        : null;
+
+      const finalScore = mode === "pvp" ? Math.max(pvpS1, pvpS2) : score;
+      const isBest = mode !== "pvp" && finalScore > profile.bestScore;
+      earnedCoins = Math.max(15, Math.round(finalScore / 14));
+      profile.coins += earnedCoins;
+      if (isBest) profile.bestScore = finalScore;
+      saveProfile();
+
+      const rank = getRank(finalScore, firstGame);
+      const tierEl = document.getElementById("res-tier");
+      const titleEl = document.getElementById("res-title");
+      const scoreEl = document.getElementById("res-score");
+      const noteEl = document.getElementById("res-note");
+
+      let celebrate = isBest || finalScore >= 650;
+
+      if (mode === "pvp") {
+        tierEl.textContent = "⚔️ 2-PLAYER BATTLE";
+        scoreEl.textContent = `${pvpS1} - ${pvpS2}`;
+        celebrate = true;
+        if (pvpS1 > pvpS2) {
+          titleEl.textContent = "🏆 PLAYER 1 JEET GAYA!";
+          noteEl.textContent = `Player 1 (${pvpS1}) ne Player 2 (${pvpS2}) ko hara diya 😂`;
+        } else if (pvpS2 > pvpS1) {
+          titleEl.textContent = "🏆 PLAYER 2 JEET GAYA!";
+          noteEl.textContent = `Player 2 (${pvpS2}) ne Player 1 (${pvpS1}) ka record tod diya 🔥`;
+        } else {
+          titleEl.textContent = "🤝 MATCH DRAW!";
+          noteEl.textContent = `Dono barabar (${pvpS1}) — ek aur rematch banta hai!`;
+        }
+      } else {
+        tierEl.textContent = isBest ? "✨ NEW PERSONAL BEST!" : rank.tag;
+        titleEl.textContent = rank.title;
+        animateScoreCount(scoreEl, finalScore);
+
+        if (mode === "daily" && duel) {
+          if (finalScore > duel.score) {
+            celebrate = true;
+            noteEl.innerHTML = `🎉 <b>RECORD TODA!</b> Tumne <b>${esc(duel.name)}</b> (${duel.score}) ko hara diya! Ab apna naya link bhej ke chidhao 😂`;
+          } else {
+            noteEl.innerHTML = `😤 <b>${esc(duel.name)}</b> (${duel.score}) sirf <b>${duel.score - finalScore + 1}</b> pts aage hai — ek try aur maro!`;
+          }
+        } else {
+          noteEl.textContent = rank.note;
+        }
+      }
+
+      document.getElementById("res-reflex").textContent = avgRef ? `${avgRef}ms` : "--";
+      document.getElementById("res-acc").textContent = `${acc}%`;
+      document.getElementById("res-coins").textContent = `+${earnedCoins} 🪙`;
+
+      document.getElementById("res-name").value = profile.name || "";
+      updateSharePreview();
+
+      const rw = document.getElementById("btn-reward");
+      rw.disabled = false;
+      rw.textContent = `🎬 2x Coins (+${earnedCoins} 🪙)`;
+
+      showScreen("result");
+      refreshUI();
+      if (celebrate) launchConfetti();
+    }
+
+    // Share & Preview Events
+    document.getElementById("res-name").addEventListener("input", e => {
+      profile.name = e.target.value.trim().slice(0, 16);
+      saveProfile();
+      updateSharePreview();
+    });
+
+    document.getElementById("btn-toggle-preview").onclick = () => {
+      const box = document.getElementById("share-preview");
+      const open = box.classList.toggle("open");
+      document.getElementById("prev-arrow").textContent = open ? "▲" : "▼";
+    };
+
+    document.getElementById("btn-wa-share").onclick = () => {
+      playSfx("tap");
+      const msg = buildChallengeMessage();
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    document.getElementById("btn-copy").onclick = () => {
+      playSfx("tap");
+      const msg = buildChallengeMessage();
+      const b = document.getElementById("btn-copy");
+      const done = () => { b.textContent = "✅"; setTimeout(() => b.textContent = "📋", 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(done).catch(() => fallbackCopy(msg, done));
+      } else {
+        fallbackCopy(msg, done);
+      }
+    };
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    document.getElementById("btn-reward").onclick = () => {
+      if (rewardDone) return;
+      rewardDone = true;
+      window.open(REWARDED_AD_URL, "_blank");
+      const b = document.getElementById("btn-reward");
+      b.disabled = true;
+      b.textContent = "Mil raha hai (3s)...";
+      setTimeout(() => {
+        profile.coins += earnedCoins;
+        saveProfile();
+        document.getElementById("res-coins").textContent = `+${earnedCoins * 2} 🪙`;
+        b.textContent = "✅ 2x Coins Mile!";
+        playSfx("win");
+        refreshUI();
+      }, 3000);
+    };
+
+    // Main Navigation
+    document.getElementById("btn-start-main").onclick = startDaily;
+    document.getElementById("btn-start-endless").onclick = startEndless;
+    document.getElementById("btn-start-pvp").onclick = startPvp;
+
+    document.getElementById("btn-again").onclick = () => {
+      if (mode === "endless") startEndless();
+      else if (mode === "pvp") startPvp();
+      else startDaily();
+    };
+    document.getElementById("btn-home").onclick = () => { stopAll(); showScreen("home"); refreshUI(); };
+    document.getElementById("btn-quit").onclick = () => { stopAll(); showScreen("home"); refreshUI(); };
+
+    // Boot
+    loadProfile();
+    parseDuelFromUrl();
+    refreshUI();
+  })();
+  </script>
+</body>
+</html>
