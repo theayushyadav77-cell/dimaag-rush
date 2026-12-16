@@ -10,6 +10,7 @@
   <meta property="og:title" content="⚡ Dimaag Rush — 30 Second Mein Record Tod Ke Dikhao!" />
   <meta property="og:description" content="Speed Test + Rang Ka Dhokha + 1 se 12 Challenge! Apna Real Rank dekho aur doston ko harao." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://theayushyadav77-cell.github.io/dimaag-rush/" />
   <meta name="theme-color" content="#060913" />
 
   <style>
@@ -88,26 +89,20 @@
       z-index: 80;
     }
 
-    /* 1 & 2. Clean Non-Intrusive Top & Bottom Banner Slots (320x50) */
+    /* 1. Clean Non-Intrusive Top Sticky Banner Slot (320x50) */
     .ad-slot {
       width: 100%;
       max-width: 440px;
-      height: 50px;
+      min-height: 54px;
+      padding: 2px 0;
       flex-shrink: 0;
-      background: rgba(4, 7, 15, 0.92);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(4, 7, 15, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      letter-spacing: 0.7px;
-      color: rgba(148, 163, 184, 0.42);
       overflow: hidden;
       z-index: 30;
-    }
-    .ad-slot.bottom {
-      border-bottom: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     /* Main Shell */
@@ -785,21 +780,16 @@
       gap: 8px;
     }
 
-    /* 3. Clean Post-Game Native / Video Ad Container */
+    /* 2. Clean Post-Game Native Banner Container */
     .post-ad {
       width: 100%;
-      min-height: 74px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px dashed rgba(255, 209, 102, 0.25);
+      min-height: 60px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      color: rgba(148, 163, 184, 0.55);
-      text-align: center;
-      padding: 6px;
-      overflow: hidden;
+      padding: 8px;
+      margin-top: 2px;
+      overflow-x: hidden;
     }
 
     /* Bottom Sheet Modal (Themes & Profile) */
@@ -877,12 +867,18 @@
 
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ========================================================= -->
-  <!-- 1. TOP STICKY BANNER AD SLOT (320x50)                     -->
-  <!-- ========================================================= -->
+  <!-- 1. TOP STICKY BANNER (320x50 - Adsterra) -->
   <div class="ad-slot">
-    <!-- YAHAN APNA ADSTERRA 320x50 TOP BANNER SCRIPT PASTE KAREIN -->
-    TOP BANNER AD SLOT (320x50)
+    <script>
+      atOptions = {
+        'key' : '35e165b97d109618313093189a629d7b',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/35e165b97d109618313093189a629d7b"></script>
   </div>
 
   <div id="app">
@@ -1030,25 +1026,17 @@
 
         <button class="btn btn-soft" id="btn-home">🏠 Home Screen</button>
 
-        <!-- ========================================================= -->
-        <!-- 3. POST-GAME NATIVE / VIDEO AD SLOT                       -->
-        <!-- ========================================================= -->
+        <!-- 2. POST-GAME NATIVE BANNER (Adsterra) -->
         <div class="post-ad" id="post-game-ad">
-          <!-- YAHAN APNA ADSTERRA NATIVE BANNER YA VIDEO AD SCRIPT PASTE KAREIN -->
-          POST-GAME NATIVE / VIDEO AD BOX
+          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/7757f349464dad644bbf91e4d360dc5f"></script>
+          <div id="container-7757f349464dad644bbf91e4d360dc5f"></div>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 2. BOTTOM STICKY BANNER AD SLOT (320x50)                  -->
-  <!-- ========================================================= -->
-  <div class="ad-slot bottom">
-    <!-- YAHAN APNA ADSTERRA 320x50 BOTTOM BANNER SCRIPT PASTE KAREIN -->
-    BOTTOM BANNER AD SLOT (320x50)
-  </div>
+
 
   <!-- ==================== THEMES & STATS BOTTOM SHEET ==================== -->
   <div class="modal-bg" id="shop-modal">
@@ -1082,7 +1070,7 @@
     // SIRF EK SETTING: APNA ADSTERRA DIRECT LINK / SMARTLINK YAHAN PASTE KAREIN
     // (Website ka link kisi jagah dalne ki zaroorat nahi — live hote hi AUTO lag jayega!)
     // =========================================================================
-    const REWARDED_AD_URL = "https://www.google.com";
+    const REWARDED_AD_URL = "https://arwf.org/4/2b3463beddf8ba3fcf3c9321e2099669";
 
     // =========================================================================
     // PROFILE & LOCAL STORAGE
